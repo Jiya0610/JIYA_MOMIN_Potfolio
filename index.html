@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
-        /* Base Styles & Variables */
         :root {
             --primary-dark: #0a192f;
             --primary-light: #112240;
@@ -20,17 +19,10 @@
             --border-radius: 8px;
             --box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
         }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        html {
-            scroll-behavior: smooth;
-        }
-        
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
         body {
             font-family: 'Roboto', sans-serif;
             line-height: 1.6;
@@ -38,32 +30,23 @@
             background-color: var(--primary-dark);
             overflow-x: hidden;
         }
-        
+
         h1, h2, h3, h4, h5, h6 {
             font-family: 'Poppins', sans-serif;
             font-weight: 600;
             color: var(--text-light);
             margin-bottom: 1rem;
         }
-        
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        section {
-            padding: 100px 0;
-        }
-        
+
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 100px 0; }
+
         .section-title {
             font-size: 2.5rem;
             margin-bottom: 3rem;
             position: relative;
             display: inline-block;
         }
-        
         .section-title::after {
             content: '';
             position: absolute;
@@ -73,11 +56,9 @@
             height: 4px;
             background-color: var(--accent-teal);
         }
-        
-        .highlight {
-            color: var(--accent-teal);
-        }
-        
+
+        .highlight { color: var(--accent-teal); }
+
         .accent-btn {
             display: inline-block;
             background-color: transparent;
@@ -92,24 +73,19 @@
             transition: var(--transition);
             margin-top: 20px;
         }
-        
         .accent-btn:hover {
             background-color: rgba(100, 255, 218, 0.1);
             transform: translateY(-3px);
             box-shadow: var(--box-shadow);
         }
-        
         .resume-btn {
             background-color: var(--accent-teal);
             color: var(--primary-dark);
             border: 1px solid var(--accent-teal);
             font-weight: 600;
         }
-        
-        .resume-btn:hover {
-            background-color: rgba(100, 255, 218, 0.9);
-        }
-        
+        .resume-btn:hover { background-color: rgba(100, 255, 218, 0.9); }
+
         /* Navigation */
         nav {
             position: fixed;
@@ -121,18 +97,8 @@
             padding: 20px 0;
             transition: var(--transition);
         }
-        
-        nav.scrolled {
-            padding: 15px 0;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
-        }
-        
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
+        nav.scrolled { padding: 15px 0; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
         .logo {
             font-family: 'Poppins', sans-serif;
             font-size: 1.8rem;
@@ -140,20 +106,9 @@
             color: var(--text-light);
             text-decoration: none;
         }
-        
-        .logo span {
-            color: var(--accent-teal);
-        }
-        
-        .nav-links {
-            display: flex;
-            list-style: none;
-        }
-        
-        .nav-links li {
-            margin-left: 2rem;
-        }
-        
+        .logo span { color: var(--accent-teal); }
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin-left: 2rem; }
         .nav-links a {
             color: var(--text-light);
             text-decoration: none;
@@ -162,11 +117,7 @@
             transition: var(--transition);
             padding: 5px 10px;
         }
-        
-        .nav-links a:hover {
-            color: var(--accent-teal);
-        }
-        
+        .nav-links a:hover { color: var(--accent-teal); }
         .hamburger {
             display: none;
             cursor: pointer;
@@ -175,51 +126,20 @@
             color: var(--text-light);
             font-size: 1.5rem;
         }
-        
-        /* Hero Section with Rectangular Profile Image */
-        .hero {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            padding-top: 80px;
-        }
-        
+
+        /* Hero */
+        .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 80px; }
         .hero-container {
             display: grid;
             grid-template-columns: 1.2fr 1fr;
             gap: 50px;
             align-items: center;
         }
-        
-        .hero-content h1 {
-            font-size: 3.5rem;
-            margin-bottom: 10px;
-        }
-        
-        .hero-content h2 {
-            font-size: 2.5rem;
-            color: var(--text-gray);
-            margin-bottom: 20px;
-        }
-        
-        .hero-content p {
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin-bottom: 30px;
-        }
-        
-        .hero-buttons {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        
-        .hero-image {
-            position: relative;
-            display: flex;
-            justify-content: center;
-        }
-        
+        .hero-content h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        .hero-content h2 { font-size: 2.5rem; color: var(--text-gray); margin-bottom: 20px; }
+        .hero-content p { font-size: 1.2rem; max-width: 600px; margin-bottom: 30px; }
+        .hero-buttons { display: flex; gap: 20px; flex-wrap: wrap; }
+        .hero-image { position: relative; display: flex; justify-content: center; }
         .profile-img-container {
             width: 380px;
             height: 450px;
@@ -230,13 +150,11 @@
             transition: var(--transition);
             border: 1px solid rgba(100, 255, 218, 0.2);
         }
-        
         .profile-img-container:hover {
             transform: translateY(-10px);
             box-shadow: 0 20px 40px -15px rgba(100, 255, 218, 0.3);
             border-color: var(--accent-teal);
         }
-        
         .profile-img {
             width: 100%;
             height: 100%;
@@ -244,60 +162,31 @@
             filter: grayscale(20%);
             transition: var(--transition);
         }
-        
-        .profile-img:hover {
-            filter: grayscale(0%);
-            transform: scale(1.05);
-        }
-        
-        .profile-img-bg {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            width: 100%;
-            height: 100%;
-            border-radius: var(--border-radius);
-            background-color: rgba(100, 255, 218, 0.1);
-            z-index: -1;
-        }
-        
-        /* About Section */
+        .profile-img:hover { filter: grayscale(0%); transform: scale(1.05); }
+
+        /* About */
         .about-content {
             display: grid;
             grid-template-columns: 3fr 2fr;
             gap: 50px;
-            align-items: center;
+            align-items: start;
         }
-        
-        .about-text p {
-            margin-bottom: 20px;
-            font-size: 1.1rem;
-        }
-        
-        .education-list {
-            list-style: none;
-        }
-        
-        .education-list li {
-            margin-bottom: 15px;
-            padding-left: 25px;
-            position: relative;
-        }
-        
+        .about-text p { margin-bottom: 20px; font-size: 1.1rem; }
+        .education-list { list-style: none; }
+        .education-list li { margin-bottom: 15px; padding-left: 25px; position: relative; }
         .education-list li::before {
             content: '▹';
             position: absolute;
             left: 0;
             color: var(--accent-teal);
         }
-        
-        /* Skills Section */
+
+        /* Skills */
         .skills-container {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 30px;
         }
-        
         .skill-category {
             background-color: var(--primary-light);
             padding: 30px;
@@ -305,29 +194,15 @@
             box-shadow: var(--box-shadow);
             transition: var(--transition);
         }
-        
-        .skill-category:hover {
-            transform: translateY(-10px);
-        }
-        
+        .skill-category:hover { transform: translateY(-10px); }
         .skill-category h3 {
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             margin-bottom: 20px;
             display: flex;
             align-items: center;
         }
-        
-        .skill-category h3 i {
-            margin-right: 10px;
-            color: var(--accent-teal);
-        }
-        
-        .skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        
+        .skill-category h3 i { margin-right: 10px; color: var(--accent-teal); }
+        .skill-list { display: flex; flex-wrap: wrap; gap: 10px; }
         .skill-item {
             background-color: rgba(100, 255, 218, 0.1);
             color: var(--accent-teal);
@@ -335,26 +210,23 @@
             border-radius: 20px;
             font-size: 0.9rem;
         }
-        
-        /* Projects Section */
+
+        /* Projects */
         .projects-container {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
             gap: 30px;
         }
-        
         .project-card {
             background-color: var(--primary-light);
             border-radius: var(--border-radius);
             overflow: hidden;
             box-shadow: var(--box-shadow);
             transition: var(--transition);
+            display: flex;
+            flex-direction: column;
         }
-        
-        .project-card:hover {
-            transform: translateY(-10px);
-        }
-        
+        .project-card:hover { transform: translateY(-10px); }
         .project-img {
             height: 200px;
             background-color: var(--accent-teal);
@@ -364,42 +236,24 @@
             color: var(--primary-dark);
             font-size: 3rem;
         }
-        
-        .project-content {
-            padding: 25px;
-        }
-        
-        .project-content h3 {
+        .project-content { padding: 25px; display: flex; flex-direction: column; flex: 1; }
+        .project-content h3 { font-size: 1.4rem; margin-bottom: 10px; }
+        .project-content p { margin-bottom: 15px; }
+        .project-details { margin-bottom: 20px; }
+        .project-details h4 { font-size: 1rem; margin-bottom: 5px; color: var(--accent-teal); }
+        .project-details ul { list-style: none; margin-bottom: 15px; }
+        .project-details li { margin-bottom: 4px; }
+        .project-details li::before { content: '✔ '; color: var(--accent-teal); }
+        .project-links { display: flex; gap: 15px; margin-top: auto; }
+
+        .subsection-title {
             font-size: 1.5rem;
-            margin-bottom: 10px;
+            margin: 60px 0 30px;
+            color: var(--text-light);
         }
-        
-        .project-content p {
-            margin-bottom: 15px;
-        }
-        
-        .project-details {
-            margin-bottom: 20px;
-        }
-        
-        .project-details h4 {
-            font-size: 1rem;
-            margin-bottom: 5px;
-            color: var(--accent-teal);
-        }
-        
-        .project-links {
-            display: flex;
-            gap: 15px;
-        }
-        
-        /* Experience Section */
-        .timeline {
-            position: relative;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
+
+        /* Timeline */
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; }
         .timeline::after {
             content: '';
             position: absolute;
@@ -411,40 +265,19 @@
             margin-left: -3px;
             border-radius: 3px;
         }
-        
-        .timeline-item {
-            padding: 10px 40px;
-            position: relative;
-            width: 50%;
-            box-sizing: border-box;
-        }
-        
-        .timeline-item:nth-child(odd) {
-            left: 0;
-        }
-        
-        .timeline-item:nth-child(even) {
-            left: 50%;
-        }
-        
+        .timeline-item { padding: 10px 40px; position: relative; width: 50%; }
+        .timeline-item:nth-child(odd) { left: 0; }
+        .timeline-item:nth-child(even) { left: 50%; }
         .timeline-content {
             padding: 20px;
             background-color: var(--primary-light);
             border-radius: var(--border-radius);
             box-shadow: var(--box-shadow);
         }
-        
-        .timeline-content h3 {
-            color: var(--accent-teal);
-            margin-bottom: 5px;
-        }
-        
-        .timeline-content .date {
-            color: var(--text-light);
-            font-size: 0.9rem;
-            margin-bottom: 10px;
-        }
-        
+        .timeline-content h3 { color: var(--accent-teal); margin-bottom: 5px; font-size: 1.15rem; }
+        .timeline-content .date { color: var(--text-light); font-size: 0.9rem; margin-bottom: 10px; }
+        .timeline-content ul { padding-left: 18px; }
+        .timeline-content li { margin-bottom: 6px; font-size: 0.95rem; }
         .timeline-item::after {
             content: '';
             position: absolute;
@@ -455,22 +288,15 @@
             top: 20px;
             z-index: 1;
         }
-        
-        .timeline-item:nth-child(odd)::after {
-            right: -10px;
-        }
-        
-        .timeline-item:nth-child(even)::after {
-            left: -10px;
-        }
-        
-        /* Achievements Section */
+        .timeline-item:nth-child(odd)::after { right: -10px; }
+        .timeline-item:nth-child(even)::after { left: -10px; }
+
+        /* Achievements */
         .achievements-container {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
             gap: 30px;
         }
-        
         .achievement-card {
             background-color: var(--primary-light);
             padding: 30px;
@@ -479,60 +305,44 @@
             box-shadow: var(--box-shadow);
             transition: var(--transition);
         }
-        
-        .achievement-card:hover {
-            transform: translateY(-10px);
-        }
-        
-        .achievement-card i {
-            font-size: 3rem;
+        .achievement-card:hover { transform: translateY(-10px); }
+        .achievement-card h3 { font-size: 1.15rem; }
+        .cert-icon {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
             color: var(--accent-teal);
-            margin-bottom: 20px;
+            background-color: rgba(100, 255, 218, 0.08);
+            border: 2px solid var(--accent-teal);
+            border-radius: 10px;
+            margin-bottom: 15px;
         }
-        
-        /* Contact Section */
+        .certificate-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 2px solid var(--accent-teal);
+            transition: 0.3s;
+        }
+        .certificate-img:hover { transform: scale(1.05); }
+
+        /* Contact */
         .contact-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 50px;
         }
-        
-        .contact-info h3 {
-            margin-bottom: 20px;
-        }
-        
-        .contact-details {
-            margin-bottom: 30px;
-        }
-        
-        .contact-detail {
-            display: flex;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-        
-        .contact-detail i {
-            color: var(--accent-teal);
-            margin-right: 15px;
-            font-size: 1.2rem;
-        }
-        
-        .social-links {
-            display: flex;
-            gap: 20px;
-        }
-        
-        .social-links a {
-            color: var(--text-light);
-            font-size: 1.5rem;
-            transition: var(--transition);
-        }
-        
-        .social-links a:hover {
-            color: var(--accent-teal);
-            transform: translateY(-3px);
-        }
-        
+        .contact-info h3 { margin-bottom: 20px; }
+        .contact-details { margin: 20px 0 30px; }
+        .contact-detail { display: flex; align-items: center; margin-bottom: 15px; }
+        .contact-detail i { color: var(--accent-teal); margin-right: 15px; font-size: 1.2rem; width: 20px; }
+        .social-links { display: flex; gap: 20px; }
+        .social-links a { color: var(--text-light); font-size: 1.5rem; transition: var(--transition); }
+        .social-links a:hover { color: var(--accent-teal); transform: translateY(-3px); }
         .contact-form input,
         .contact-form textarea {
             width: 100%;
@@ -544,19 +354,11 @@
             color: var(--text-light);
             font-family: 'Roboto', sans-serif;
         }
-        
         .contact-form input:focus,
-        .contact-form textarea:focus {
-            outline: none;
-            border-color: var(--accent-teal);
-        }
-        
+        .contact-form textarea:focus { outline: none; border-color: var(--accent-teal); }
+
         /* Footer */
-        footer {
-            background-color: var(--primary-light);
-            padding: 50px 0 20px;
-        }
-        
+        footer { background-color: var(--primary-light); padding: 50px 0 20px; }
         .footer-content {
             display: flex;
             justify-content: space-between;
@@ -564,98 +366,41 @@
             margin-bottom: 30px;
             flex-wrap: wrap;
         }
-        
-        .footer-links {
-            display: flex;
-            list-style: none;
-            gap: 20px;
-        }
-        
-        .footer-links a {
-            color: var(--text-light);
-            text-decoration: none;
-            transition: var(--transition);
-        }
-        
-        .footer-links a:hover {
-            color: var(--accent-teal);
-        }
-        
+        .footer-links { display: flex; list-style: none; gap: 20px; flex-wrap: wrap; }
+        .footer-links a { color: var(--text-light); text-decoration: none; transition: var(--transition); }
+        .footer-links a:hover { color: var(--accent-teal); }
         .copyright {
             text-align: center;
             padding-top: 20px;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             font-size: 0.9rem;
         }
-        
+
         /* Animations */
         .fade-in {
             opacity: 0;
             transform: translateY(20px);
             transition: opacity 0.6s ease, transform 0.6s ease;
         }
-        
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        /* Responsive Styles */
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Responsive */
         @media (max-width: 1100px) {
-            .profile-img-container {
-                width: 340px;
-                height: 400px;
-            }
+            .profile-img-container { width: 340px; height: 400px; }
         }
-        
         @media (max-width: 992px) {
-            .hero-container {
-                grid-template-columns: 1fr;
-                text-align: center;
-                gap: 40px;
-            }
-            
-            .hero-content h1 {
-                font-size: 3rem;
-            }
-            
-            .hero-content h2 {
-                font-size: 2rem;
-            }
-            
-            .hero-buttons {
-                justify-content: center;
-            }
-            
-            .profile-img-container {
-                width: 320px;
-                height: 380px;
-                margin: 0 auto;
-            }
-            
-            .about-content {
-                grid-template-columns: 1fr;
-            }
-            
-            .timeline::after {
-                left: 31px;
-            }
-            
-            .timeline-item {
-                width: 100%;
-                padding-left: 70px;
-                padding-right: 25px;
-            }
-            
-            .timeline-item:nth-child(even) {
-                left: 0;
-            }
-            
-            .timeline-item::after {
-                left: 21px;
-            }
+            .hero-container { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .hero-content h1 { font-size: 3rem; }
+            .hero-content h2 { font-size: 2rem; }
+            .hero-content p { margin-left: auto; margin-right: auto; }
+            .hero-buttons { justify-content: center; }
+            .profile-img-container { width: 320px; height: 380px; margin: 0 auto; }
+            .about-content { grid-template-columns: 1fr; }
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item:nth-child(even) { left: 0; }
+            .timeline-item::after { left: 21px !important; right: auto !important; }
         }
-        
         @media (max-width: 768px) {
             .nav-links {
                 position: fixed;
@@ -666,361 +411,363 @@
                 flex-direction: column;
                 align-items: center;
                 padding: 20px 0;
-                transform: translateY(-100%);
+                transform: translateY(-150%);
                 opacity: 0;
                 transition: var(--transition);
                 box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
             }
-            
-            .nav-links.active {
-                transform: translateY(0);
-                opacity: 1;
-            }
-            
-            .nav-links li {
-                margin: 15px 0;
-            }
-            
-            .hamburger {
-                display: block;
-            }
-            
-            .hero-content h1 {
-                font-size: 2.5rem;
-            }
-            
-            .hero-content h2 {
-                font-size: 1.8rem;
-            }
-            
-            .profile-img-container {
-                width: 280px;
-                height: 330px;
-            }
-            
-            .section-title {
-                font-size: 2rem;
-            }
-            
-            .footer-content {
-                flex-direction: column;
-                gap: 20px;
-            }
+            .nav-links.active { transform: translateY(0); opacity: 1; }
+            .nav-links li { margin: 15px 0; }
+            .hamburger { display: block; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content h2 { font-size: 1.8rem; }
+            .profile-img-container { width: 280px; height: 330px; }
+            .section-title { font-size: 2rem; }
+            .footer-content { flex-direction: column; gap: 20px; }
+            .projects-container { grid-template-columns: 1fr; }
         }
-        
         @media (max-width: 480px) {
-            .hero-content h1 {
-                font-size: 2rem;
-            }
-            
-            .hero-content h2 {
-                font-size: 1.5rem;
-            }
-            
-            .hero-content p {
-                font-size: 1rem;
-            }
-            
-            .hero-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .hero-buttons .accent-btn {
-                width: 100%;
-                max-width: 250px;
-                text-align: center;
-            }
-            
-            .profile-img-container {
-                width: 240px;
-                height: 280px;
-            }
-            
-            .skill-category, .project-card, .achievement-card {
-                padding: 20px;
-            }
+            .hero-content h1 { font-size: 2rem; }
+            .hero-content h2 { font-size: 1.5rem; }
+            .hero-content p { font-size: 1rem; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .hero-buttons .accent-btn { width: 100%; max-width: 250px; text-align: center; }
+            .profile-img-container { width: 240px; height: 280px; }
+            .skill-category, .project-card, .achievement-card { padding: 20px; }
+            .project-card { padding: 0; }
         }
-
-        .certificate-img{
-    width:100%;
-    height:200px;
-    object-fit:cover;
-    border-radius:10px;
-    margin-bottom:15px;
-    border:2px solid #00bcd4;
-    transition:0.3s;
-}
-
-.certificate-img:hover{
-    transform:scale(1.05);
-}
     </style>
 </head>
 <body>
     <!-- Navigation -->
     <nav id="navbar">
         <div class="container nav-container">
-            <a href="#hero" class="logo">My Potfolio<span>.</span></a>
+            <a href="#hero" class="logo">Jiya Momin<span>.</span></a>
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#experience">Experience</a></li>
-                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#achievements">Certificates</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <button class="hamburger" id="hamburger">
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
     </nav>
 
-    <!-- Hero Section with Rectangular Profile Image -->
+    <!-- Hero -->
     <section id="hero" class="hero">
         <div class="container hero-container">
             <div class="hero-content fade-in">
                 <h1>JIYA JAVED MOMIN</h1>
                 <h2>Aspiring <span class="highlight">Data Scientist</span></h2>
-                <p>Turning data into insights and complex problems into actionable solutions. Passionate about machine learning, data visualization, and statistical analysis to drive data-informed decisions.</p>
+                <p>Computer Science & Engineering student skilled in Python, SQL, Machine Learning, Computer Vision and Data Visualization. I turn data into insights and build AI-based applications that solve real-world problems.</p>
                 <div class="hero-buttons">
                     <a href="#contact" class="accent-btn">Contact Me</a>
                     <a href="assets/JiyaMomin_Resume.pdf"
-   download="Jiya_Javed_Momin_Resume.pdf"
-   class="accent-btn resume-btn">
-    <i class="fas fa-download"></i> Download Resume
-</a>
+                       download="Jiya_Javed_Momin_Resume.pdf"
+                       class="accent-btn resume-btn">
+                        <i class="fas fa-download"></i> Download Resume
+                    </a>
                 </div>
             </div>
             <div class="hero-image fade-in">
                 <div class="profile-img-container">
-                    <!-- Replace with your actual image URL -->
-                    <img src="JIYA_MOMIN.png" 
-                         alt="JIYA JAVED MOMIN - Data Scientist" class="profile-img">
+                    <img src="JIYA_MOMIN.png" alt="JIYA JAVED MOMIN - Data Scientist" class="profile-img">
                 </div>
-                
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
+    <!-- About -->
     <section id="about">
         <div class="container">
             <h2 class="section-title fade-in">About Me</h2>
             <div class="about-content">
                 <div class="about-text fade-in">
-                    <p>I'm Jiya Momin, and I am currently pursuing my final year in computer science and engineering form ADCET. Through my academic journey and self-directed learning, I've developed strong skills in data analysis, machine learning, and data visualization.</p>
-                    <p>I recently completed the IBM Data Analyst Professional Certificate, gaining hands-on experience with data analysis tools and techniques. My goal is to leverage data-driven insights to solve real-world business problems and contribute to innovative projects in the tech industry.</p>
-                    <p>I'm seeking opportunities where I can apply my analytical skills and continue to grow as a data science professional.</p>
+                    <p>I'm Jiya Momin, a final-year Computer Science & Engineering student at Annasaheb Dange College of Engineering and Technology (ADCET), Ashta. Through my coursework, internships and self-directed learning, I've built strong skills in data analytics, machine learning, computer vision and data visualization.</p>
+                    <p>I have completed the IBM Data Analyst Professional Certificate, a Data Science internship at CodeAlpha, and the Tata GenAI Powered Data Analytics job simulation on Forage. I work with Pandas, NumPy, Scikit-learn, XGBoost, Power BI, Tableau and PostgreSQL to turn raw data into clear, business-friendly insights.</p>
+                    <p>I'm seeking a Data Science or Machine Learning role where I can apply my programming and analytical skills to real-world business problems and keep growing as a professional.</p>
                 </div>
                 <div class="education fade-in">
-                    <h3>Education & Certifications</h3>
+                    <h3>Education</h3>
                     <ul class="education-list">
-                  <li>
-    <strong>B.Tech in Computer Science & Engineering</strong><br>
-    Annasaheb Dange College of Engineering and Technology, Ashta<br>
-    CGPA: 8.37 
-</li>
-
-<li>
-    <strong>IBM Data Analyst Professional Certificate</strong><br>
-    Coursera | Issued by IBM
-</li>
-
-<li>
-    <strong>Machine Learning using Python</strong>
-</li>
-
-<li>
-    <strong>Presenting Data</strong><br>
-    HP LIFE
-</li>
-
-<li>
-    <strong>Data Science & Analytics</strong><br>
-    HP LIFE
-</li>
+                        <li>
+                            <strong>B.Tech in Computer Science & Engineering</strong><br>
+                            Annasaheb Dange College of Engineering and Technology (ADCET), Ashta<br>
+                            CGPA: 8.4 / 10 | Expected Graduation: 2027
+                        </li>
+                        <li>
+                            <strong>Higher Secondary Certificate (HSC)</strong><br>
+                            Rani Saraswatidevi Kanya Shala & MSCB Junior College of Science, Sangli<br>
+                            62.63% | 2023
+                        </li>
+                        <li>
+                            <strong>Secondary School Certificate (SSC)</strong><br>
+                            Mohammadiya Anglo Urdu High School & Junior College, Sangli<br>
+                            84.00% | 2021
+                        </li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Skills Section -->
+    <!-- Skills -->
     <section id="skills">
         <div class="container">
             <h2 class="section-title fade-in">Technical Skills</h2>
             <div class="skills-container">
                 <div class="skill-category fade-in">
-                    <h3><i class="fas fa-code"></i> Programming</h3>
+                    <h3><i class="fas fa-code"></i> Languages</h3>
                     <div class="skill-list">
-
-<span class="skill-item">Python</span>
-<span class="skill-item">Java</span>
-<span class="skill-item">C</span>
-<span class="skill-item">C++</span>
-<span class="skill-item">SQL</span>
-
-
-</div>
+                        <span class="skill-item">Python</span>
+                        <span class="skill-item">SQL</span>
+                    </div>
                 </div>
                 <div class="skill-category fade-in">
-                    <h3><i class="fas fa-tools"></i> Tools & Technologies</h3>
+                    <h3><i class="fas fa-layer-group"></i> Libraries & Frameworks</h3>
                     <div class="skill-list">
                         <span class="skill-item">Pandas</span>
-<span class="skill-item">NumPy</span>
-<span class="skill-item">Matplotlib</span>
-<span class="skill-item">Seaborn</span>
-<span class="skill-item">Flask</span>
-<span class="skill-item">Tkinter</span>
-<span class="skill-item">Power BI</span>
-<span class="skill-item">Tableau</span>
-<span class="skill-item">Git</span>
-<span class="skill-item">GitHub</span>
-<span class="skill-item">Jupyter Notebook</span>
+                        <span class="skill-item">NumPy</span>
+                        <span class="skill-item">Scikit-learn</span>
+                        <span class="skill-item">Matplotlib</span>
+                        <span class="skill-item">Seaborn</span>
+                        <span class="skill-item">OpenCV</span>
+                        <span class="skill-item">XGBoost</span>
+                        <span class="skill-item">Tkinter</span>
+                        <span class="skill-item">Django (basics)</span>
+                        <span class="skill-item">Flask</span>
+                        <span class="skill-item">Streamlit</span>
                     </div>
                 </div>
                 <div class="skill-category fade-in">
-                    <h3><i class="fas fa-brain"></i> Concepts & Methods</h3>
+                    <h3><i class="fas fa-brain"></i> Machine Learning</h3>
                     <div class="skill-list">
                         <span class="skill-item">Linear Regression</span>
-<span class="skill-item">Logistic Regression</span>
-<span class="skill-item">Decision Tree</span>
-<span class="skill-item">K-Means Clustering</span>
-<span class="skill-item">Data Cleaning</span>
-<span class="skill-item">Feature Engineering</span>
-<span class="skill-item">Data Preprocessing</span>
+                        <span class="skill-item">Logistic Regression</span>
+                        <span class="skill-item">Decision Trees</span>
+                        <span class="skill-item">Random Forest</span>
+                        <span class="skill-item">XGBoost</span>
+                        <span class="skill-item">K-Means Clustering</span>
+                        <span class="skill-item">Predictive Modeling</span>
+                        <span class="skill-item">Feature Engineering</span>
+                        <span class="skill-item">Model Evaluation (Precision, Recall, F1, ROC-AUC)</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-eye"></i> Computer Vision & AI</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Object Detection (YOLOv10)</span>
+                        <span class="skill-item">OCR (Tesseract)</span>
+                        <span class="skill-item">LayoutLM</span>
+                        <span class="skill-item">Image Preprocessing</span>
+                        <span class="skill-item">Generative AI</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-magnifying-glass-chart"></i> Data Analytics</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Data Cleaning</span>
+                        <span class="skill-item">Data Preprocessing</span>
+                        <span class="skill-item">Exploratory Data Analysis (EDA)</span>
+                        <span class="skill-item">Missing-Value Handling</span>
+                        <span class="skill-item">Business Analysis</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-chart-pie"></i> Data Visualization</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Power BI</span>
+                        <span class="skill-item">Tableau</span>
+                        <span class="skill-item">Microsoft Excel</span>
+                        <span class="skill-item">Matplotlib</span>
+                        <span class="skill-item">Seaborn</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-database"></i> Databases</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">PostgreSQL</span>
+                        <span class="skill-item">SQL</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-tools"></i> Tools & AI Tools</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Git</span>
+                        <span class="skill-item">GitHub</span>
+                        <span class="skill-item">Jupyter Notebook</span>
+                        <span class="skill-item">VS Code</span>
+                        <span class="skill-item">ChatGPT</span>
+                        <span class="skill-item">Claude AI</span>
+                        <span class="skill-item">GitHub Copilot</span>
+                        <span class="skill-item">Lovable AI</span>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-lightbulb"></i> Concepts & Soft Skills</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">OOP</span>
+                        <span class="skill-item">REST APIs</span>
+                        <span class="skill-item">JSON</span>
+                        <span class="skill-item">API Integration</span>
+                        <span class="skill-item">Debugging</span>
+                        <span class="skill-item">Error Handling</span>
+                        <span class="skill-item">Problem-Solving</span>
+                        <span class="skill-item">Analytical Thinking</span>
+                        <span class="skill-item">Communicating Data-Driven Insights</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- Projects -->
     <section id="projects">
         <div class="container">
-            <h2 class="section-title fade-in">Data Science Projects</h2>
+            <h2 class="section-title fade-in">Projects</h2>
             <div class="projects-container">
+
+                <!-- Resume project 1 -->
                 <div class="project-card fade-in">
-                    <div class="project-img">
-                        <i class="fas fa-chart-line"></i>
+                    <div class="project-img"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <div class="project-content">
+                        <h3>Intelligent Financial Receipt & Invoice Auditor</h3>
+                        <p>An image-based invoice auditing system that identifies and extracts key information from invoice images and flags suspicious entries.</p>
+                        <div class="project-details">
+                            <h4>Technologies</h4>
+                            <p>Python, YOLOv10, LayoutLM, Tesseract OCR, OpenCV, Streamlit</p>
+                            <h4>Key Features</h4>
+                            <ul>
+                                <li>Invoice field extraction with OpenCV, YOLOv10 and Tesseract OCR</li>
+                                <li>Validation for missing fields, duplicate invoices and tax inconsistencies</li>
+                                <li>Image preprocessing and object detection to locate relevant regions</li>
+                                <li>Streamlit dashboard to review data and generate audit reports</li>
+                            </ul>
+                        </div>
+                        <div class="project-links">
+                            <!-- TODO: replace with the exact repository link -->
+                            <a href="https://github.com/Jiya0610" class="accent-btn" target="_blank" rel="noopener">View on GitHub</a>
+                        </div>
                     </div>
+                </div>
+
+                <!-- Resume project 2 -->
+                <div class="project-card fade-in">
+                    <div class="project-img"><i class="fas fa-image"></i></div>
+                    <div class="project-content">
+                        <h3>AI Background Removal Tool</h3>
+                        <p>An AI-powered application that automatically removes image backgrounds using pretrained segmentation models and OpenCV.</p>
+                        <div class="project-details">
+                            <h4>Technologies</h4>
+                            <p>Python, OpenCV, AI, Streamlit</p>
+                            <h4>Key Features</h4>
+                            <ul>
+                                <li>Image preprocessing and foreground segmentation</li>
+                                <li>Transparent PNG generation that preserves the main subject</li>
+                                <li>Background customization and before/after previews</li>
+                                <li>Image export for an interactive user experience</li>
+                            </ul>
+                        </div>
+                        <div class="project-links">
+                            <!-- TODO: replace with the exact repository link -->
+                            <a href="https://github.com/Jiya0610" class="accent-btn" target="_blank" rel="noopener">View on GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resume project 3 -->
+                <div class="project-card fade-in">
+                    <div class="project-img"><i class="fas fa-cart-shopping"></i></div>
+                    <div class="project-content">
+                        <h3>Customer Shopping Behavior Analysis</h3>
+                        <p>Analysis of customer shopping data to uncover purchasing patterns, preferences, spending behavior and subscription trends.</p>
+                        <div class="project-details">
+                            <h4>Technologies</h4>
+                            <p>Python, Pandas, PostgreSQL, SQL, Power BI, Jupyter Notebook</p>
+                            <h4>Key Features</h4>
+                            <ul>
+                                <li>Data cleaning, missing-value handling and feature engineering</li>
+                                <li>SQL queries on PostgreSQL to generate business insights</li>
+                                <li>Interactive Power BI dashboard for visualization and reporting</li>
+                            </ul>
+                        </div>
+                        <div class="project-links">
+                            <!-- TODO: replace with the exact repository link -->
+                            <a href="https://github.com/Jiya0610" class="accent-btn" target="_blank" rel="noopener">View on GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="subsection-title fade-in">More Projects</h3>
+            <div class="projects-container">
+
+                <div class="project-card fade-in">
+                    <div class="project-img"><i class="fas fa-seedling"></i></div>
                     <div class="project-content">
                         <h3>Soil Parameter Detection System</h3>
-
-<p>
-Developed a GUI-based application using Python and Tkinter to analyze soil
-parameters such as pH, moisture and nutrient levels.
-</p>
-
-<div class="project-details">
-
-<h4>Technology</h4>
-
-<p>Python, Tkinter, Matplotlib</p>
-
-<h4>Features</h4>
-
-<p>
-
-✔ Soil analysis
-
-✔ Data Visualization
-
-✔ Input Validation
-
-✔ Real-time Results
-
-</p>
-<div class="project-links">
-                            <a href="https://github.com/Jiya0610/Soil-parameter-detection-using-python-Tkinter-matplotlib-" class="accent-btn">View on GitHub</a>
+                        <p>A GUI-based application built with Python and Tkinter to analyze soil parameters such as pH, moisture and nutrient levels.</p>
+                        <div class="project-details">
+                            <h4>Technologies</h4>
+                            <p>Python, Tkinter, Matplotlib</p>
+                            <h4>Key Features</h4>
+                            <ul>
+                                <li>Soil analysis</li>
+                                <li>Data visualization</li>
+                                <li>Input validation</li>
+                                <li>Real-time results</li>
+                            </ul>
                         </div>
-
-</div>
+                        <div class="project-links">
+                            <a href="https://github.com/Jiya0610/Soil-parameter-detection-using-python-Tkinter-matplotlib-" class="accent-btn" target="_blank" rel="noopener">View on GitHub</a>
+                        </div>
                     </div>
                 </div>
+
                 <div class="project-card fade-in">
-                    <div class="project-img">
-                        <i class="fas fa-home"></i>
-                    </div>
+                    <div class="project-img"><i class="fas fa-chart-line"></i></div>
                     <div class="project-content">
                         <h3>Market Sales Prediction System</h3>
-
-<p>
-Developed a Machine Learning web application for predicting product sales.
-</p>
-
-<div class="project-details">
-
-<h4>Technology</h4>
-
-<p>
-
-Python
-
-Flask
-
-XGBoost
-
-Matplotlib
-
-</p>
-
-<h4>Features</h4>
-
-<p>
-
-✔ Data Preprocessing
-
-✔ Feature Engineering
-
-✔ Sales Prediction
-
-✔ Graphical Analysis
-
-</p>
-
-</div>
+                        <p>A machine learning web application for predicting product sales.</p>
+                        <div class="project-details">
+                            <h4>Technologies</h4>
+                            <p>Python, Flask, XGBoost, Matplotlib</p>
+                            <h4>Key Features</h4>
+                            <ul>
+                                <li>Data preprocessing</li>
+                                <li>Feature engineering</li>
+                                <li>Sales prediction</li>
+                                <li>Graphical analysis</li>
+                            </ul>
+                        </div>
                         <div class="project-links">
-                            <a href="https://github.com/Jiya0610/sale-prediction-using-flask-xgboost-project" class="accent-btn">View on GitHub</a>
+                            <a href="https://github.com/Jiya0610/sale-prediction-using-flask-xgboost-project" class="accent-btn" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
+
                 <div class="project-card fade-in">
-                    <div class="project-img">
-                        <i class="fas fa-virus"></i>
-                    </div>
+                    <div class="project-img"><i class="fas fa-shield-halved"></i></div>
                     <div class="project-content">
-                    <h3>Online Payment Fraud Detection System</h3>
-
-        <p>
-            Developed a Machine Learning web application that predicts fraudulent
-            online payment transactions using transaction details. The application
-            provides real-time fraud detection through an interactive Streamlit interface.
-        </p>
-
-        <div class="project-details">
-
-            <h4>Technologies Used</h4>
-            <p>
-                Python, Scikit-learn, Streamlit, Pandas, NumPy, Joblib
-            </p>
-
-            <h4>Key Features</h4>
-            <p>
-                ✔ Fraud Detection using Machine Learning<br>
-                ✔ Real-Time Transaction Prediction<br>
-                ✔ Data Preprocessing using ColumnTransformer<br>
-                ✔ Interactive Streamlit Web Interface<br>
-                ✔ Fast and Accurate Prediction
-            </p>
-
-            <h4>Machine Learning</h4>
-            <p>
-                Classification Model with Scikit-learn Pipeline for fraud prediction.
-            </p>
+                        <h3>Online Payment Fraud Detection System</h3>
+                        <p>A machine learning web application that predicts fraudulent online payment transactions in real time through an interactive Streamlit interface.</p>
+                        <div class="project-details">
+                            <h4>Technologies</h4>
+                            <p>Python, Scikit-learn, Streamlit, Pandas, NumPy, Joblib</p>
+                            <h4>Key Features</h4>
+                            <ul>
+                                <li>Fraud detection using a classification model</li>
+                                <li>Real-time transaction prediction</li>
+                                <li>Preprocessing with ColumnTransformer and Scikit-learn Pipeline</li>
+                                <li>Interactive Streamlit web interface</li>
+                            </ul>
+                        </div>
                         <div class="project-links">
-                            <a href="https://github.com/Jiya0610/online-payment-fraud-detection" class="accent-btn">View on GitHub</a>
+                            <a href="https://github.com/Jiya0610/online-payment-fraud-detection" class="accent-btn" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
@@ -1028,169 +775,159 @@ Matplotlib
         </div>
     </section>
 
-    <!-- Experience Section -->
+    <!-- Experience -->
     <section id="experience">
         <div class="container">
             <h2 class="section-title fade-in">Experience & Education</h2>
             <div class="timeline">
-                <div class="timeline">
 
-    <!-- Education -->
-    <div class="timeline-item fade-in">
-        <div class="timeline-content">
-            <h3>B.Tech in Computer Science & Engineering</h3>
-            <div class="date">
-                2023 – 2027
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <h3>Data Science Intern</h3>
+                        <div class="date">CodeAlpha | Virtual<br>August 2026 – September 2026</div>
+                        <ul>
+                            <li>Applied Python, Machine Learning and Data Science techniques to real-world problems.</li>
+                            <li>Built ML projects covering data preprocessing, EDA, model building and performance evaluation.</li>
+                            <li>Implemented predictive models with Python and Scikit-learn and evaluated them using appropriate metrics.</li>
+                            <li>Created data-driven applications and visualizations to present results clearly to business users.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <h3>GenAI Powered Data Analytics Job Simulation</h3>
+                        <div class="date">Tata | Forage | Virtual<br>July 2026</div>
+                        <ul>
+                            <li>Applied Generative AI and data analytics techniques to solve real-world business problems.</li>
+                            <li>Analyzed business data and generated insights through analysis and visualization.</li>
+                            <li>Used Generative AI to support data interpretation and business decision-making.</li>
+                            <li>Communicated data-driven findings effectively.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <h3>Python Full Stack Development Intern</h3>
+                        <div class="date">PrepGrad Technologies | Hybrid<br>June 2025 – August 2025</div>
+                        <ul>
+                            <li>Completed training in Core Python, OOP, Advanced Python and Django basics.</li>
+                            <li>Built a Weather Forecast Application using Python, Tkinter, REST APIs and JSON for real-time weather data.</li>
+                            <li>Used third-party APIs to fetch data dynamically, with error handling for reliable operation.</li>
+                            <li>Practiced API integration, debugging and software development best practices.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <h3>B.Tech in Computer Science & Engineering</h3>
+                        <div class="date">2023 – 2027 (Expected)</div>
+                        <p>
+                            <strong>Annasaheb Dange College of Engineering and Technology (ADCET), Ashta</strong><br>
+                            CGPA: <strong>8.4 / 10</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <h3>Higher Secondary Certificate (HSC)</h3>
+                        <div class="date">2023</div>
+                        <p>
+                            <strong>Rani Saraswatidevi Kanya Shala & MSCB Junior College of Science, Sangli</strong><br>
+                            Percentage: <strong>62.63%</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <h3>Secondary School Certificate (SSC)</h3>
+                        <div class="date">2021</div>
+                        <p>
+                            <strong>Mohammadiya Anglo Urdu High School & Junior College, Sangli</strong><br>
+                            Percentage: <strong>84.00%</strong>
+                        </p>
+                    </div>
+                </div>
+
             </div>
-
-            <p>
-                <strong>Annasaheb Dange College of Engineering and Technology, Ashta</strong><br>
-                CGPA: <strong>8.37</strong><br>
-                Pursuing Bachelor of Technology in Computer Science & Engineering.
-            </p>
-        </div>
-    </div>
-
-    <!-- HSC -->
-    <div class="timeline-item fade-in">
-        <div class="timeline-content">
-            <h3>Higher Secondary Certificate (HSC)</h3>
-            <div class="date">
-                2023
-            </div>
-
-            <p>
-                <strong>Rani Saraswatidevi Kanya Shala & MSCB Jr. College of Science, Sangli</strong><br>
-                Percentage: <strong>62.63%</strong>
-            </p>
-        </div>
-    </div>
-
-    <!-- SSC -->
-    <div class="timeline-item fade-in">
-        <div class="timeline-content">
-            <h3>Secondary School Certificate (SSC)</h3>
-            <div class="date">
-                2021
-            </div>
-
-            <p>
-                <strong>Mohammadiya Anglo Urdu High School & Jr. College, Sangli</strong><br>
-                Percentage: <strong>84.00%</strong>
-            </p>
-        </div>
-    </div>
-
-    <!-- Internship -->
-    <div class="timeline-item fade-in">
-        <div class="timeline-content">
-            <h3>Python Full Stack Development Intern</h3>
-            <div class="date">
-                PrepGrad Technologies<br>
-                June 2025 – August 2025
-            </div>
-
-            <p>
-                • Completed structured training in Core Python, OOP, Advanced Python, and Django basics.<br><br>
-
-                • Developed a Weather Application using Tkinter and REST APIs for real-time weather data.<br><br>
-
-                • Gained practical experience in API integration, Python scripting, and project development.
-            </p>
-        </div>
-    </div>
-
-</div>
         </div>
     </section>
 
-    <!-- Achievements Section -->
+    <!-- Certificates -->
     <section id="achievements">
-    <div class="container">
-        <h2 class="section-title fade-in">Certificates & Achievements</h2>
+        <div class="container">
+            <h2 class="section-title fade-in">Certificates</h2>
+            <div class="achievements-container">
 
-        <div class="achievements-container">
+                <div class="achievement-card fade-in">
+                    <a href="certificates/ibm_certificate.png" target="_blank">
+                        <img src="certificates/ibm_certificate.png" alt="IBM Data Analyst Certificate" class="certificate-img">
+                    </a>
+                    <h3>IBM Data Analyst Professional Certificate</h3>
+                    <p>Completed through Coursera, issued by IBM.</p>
+                </div>
 
-            <div class="achievement-card fade-in">
+                <div class="achievement-card fade-in">
+                    <a href="certificates/ml_python_certificate.png" target="_blank">
+                        <img src="certificates/ml_python_certificate.png" alt="Machine Learning using Python Certificate" class="certificate-img">
+                    </a>
+                    <h3>Machine Learning using Python</h3>
+                    <p>Regression, classification, clustering, model evaluation and predictive analytics using Python.</p>
+                </div>
 
-    <a href="certificates/ibm_certificate.png" target="_blank">
-    <img src="certificates/ibm_certificate.png"
-         alt="IBM Data Analyst Certificate"
-         class="certificate-img">
-</a>
+                <div class="achievement-card fade-in">
+                    <a href="certificates/hp_presenting_data.png" target="_blank">
+                        <img src="certificates/hp_presenting_data.png" alt="Presenting Data Certificate" class="certificate-img">
+                    </a>
+                    <h3>HP LIFE – Presenting Data</h3>
+                    <p>Techniques for presenting data, creating visual reports and communicating insights.</p>
+                </div>
 
-    <h3>IBM Data Analyst Professional Certificate</h3>
+                <div class="achievement-card fade-in">
+                    <a href="certificates/hp_data_science.png" target="_blank">
+                        <img src="certificates/hp_data_science.png" alt="Data Science & Analytics Certificate" class="certificate-img">
+                    </a>
+                    <h3>HP LIFE – Data Science & Analytics</h3>
+                    <p>Data analytics concepts, data-driven decision making and business analytics fundamentals.</p>
+                </div>
 
-    <p>
-        Successfully completed the IBM Data Analyst Professional Certificate
-        through Coursera.
-    </p>
+                <!-- NPTEL: add image files and swap the icon div for an <img> if you have them -->
+                <div class="achievement-card fade-in">
+                    <div class="cert-icon"><i class="fas fa-award"></i></div>
+                    <h3>NPTEL – Principles of Management</h3>
+                    <p>Elite certification.</p>
+                </div>
 
-</div>
+                <div class="achievement-card fade-in">
+                    <div class="cert-icon"><i class="fas fa-award"></i></div>
+                    <h3>NPTEL – Developing Soft Skills and Leadership Through Indian Knowledge System</h3>
+                    <p>Silver + Elite certification.</p>
+                </div>
 
-            <div class="achievement-card fade-in">
-              
-                <a href="certificates/ml_python_certificate.png" target="_blank">
-    <img src="certificates/ml_python_certificate.png"
-         alt="Machine Learning using Python Certificate"
-         class="certificate-img">
-</a>
-
-                <h3>Machine Learning using Python</h3>
-                <p>
-                    Completed a Machine Learning course covering regression,
-                    classification, clustering, model evaluation and predictive
-                    analytics using Python.
-                </p>
             </div>
-
-            <div class="achievement-card fade-in">
-                
-                <a href="certificates/hp_presenting_data.png" target="_blank">
-    <img src="certificates/hp_presenting_data.png"
-         alt="Presenting Data Certificate"
-         class="certificate-img">
-</a>
-                <h3>Presenting Data (HP LIFE)</h3>
-                <p>
-                    Learned effective techniques for presenting data,
-                    creating visual reports and communicating insights for
-                    better business decision making.
-                </p>
-            </div>
-
-            <div class="achievement-card fade-in">
-               
-                <a href="certificates/hp_data_science.png" target="_blank">
-    <img src="certificates/hp_data_science.png"
-         alt="Data Science & Analytics Certificate"
-         class="certificate-img">
-</a>
-
-                <h3>Data Science & Analytics (HP LIFE)</h3>
-                <p>
-                    Completed training in data analytics concepts,
-                    data-driven decision making and business analytics
-                    fundamentals.
-                </p>
-            </div>
-
         </div>
-    </div>
-</section>
+    </section>
 
-    <!-- Contact Section -->
+    <!-- Contact -->
     <section id="contact">
         <div class="container">
             <h2 class="section-title fade-in">Get In Touch</h2>
             <div class="contact-container">
                 <div class="contact-info fade-in">
                     <h3>Let's Connect</h3>
-                    <p>I'm always open to discussing data science opportunities, collaborations, or just chatting about the latest in AI and analytics.</p>
+                    <p>I'm open to Data Science and Machine Learning opportunities, collaborations, or just chatting about AI and analytics.</p>
                     <div class="contact-details">
                         <div class="contact-detail">
                             <i class="fas fa-envelope"></i>
                             <span>jiyamomin0610@gmail.com</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 7972163354</span>
                         </div>
                         <div class="contact-detail">
                             <i class="fas fa-map-marker-alt"></i>
@@ -1198,10 +935,9 @@ Matplotlib
                         </div>
                     </div>
                     <div class="social-links">
-                        <a href="https://www.linkedin.com/in/jiya-momin-790090294/"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://github.com/Jiya0610"><i class="fab fa-github"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="https://www.kaggle.com/jiyamomin"><i class="fab fa-kaggle"></i></a>
+                        <a href="https://www.linkedin.com/in/jiya-momin-790090294/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/Jiya0610" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://www.kaggle.com/jiyamomin" target="_blank" rel="noopener" aria-label="Kaggle"><i class="fab fa-kaggle"></i></a>
                     </div>
                 </div>
                 <div class="contact-form fade-in">
@@ -1227,6 +963,7 @@ Matplotlib
                     <li><a href="#skills">Skills</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#experience">Experience</a></li>
+                    <li><a href="#achievements">Certificates</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </div>
@@ -1237,93 +974,62 @@ Matplotlib
     </footer>
 
     <script>
-        // Mobile Navigation Toggle
+        // Mobile navigation toggle
         const hamburger = document.getElementById('hamburger');
         const navLinks = document.querySelector('.nav-links');
-        
+
         hamburger.addEventListener('click', () => {
             navLinks.classList.toggle('active');
-            hamburger.innerHTML = navLinks.classList.contains('active') 
-                ? '<i class="fas fa-times"></i>' 
+            hamburger.innerHTML = navLinks.classList.contains('active')
+                ? '<i class="fas fa-times"></i>'
                 : '<i class="fas fa-bars"></i>';
         });
-        
-        // Close mobile menu when clicking a link
+
         document.querySelectorAll('.nav-links a').forEach(link => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('active');
                 hamburger.innerHTML = '<i class="fas fa-bars"></i>';
             });
         });
-        
+
         // Navbar scroll effect
         window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
         });
-        
-        // Fade-in animation on scroll
+
+        // Fade-in on scroll
         const fadeElements = document.querySelectorAll('.fade-in');
-        
         const fadeInOnScroll = () => {
             fadeElements.forEach(element => {
                 const elementTop = element.getBoundingClientRect().top;
-                const elementVisible = 150;
-                
-                if (elementTop < window.innerHeight - elementVisible) {
+                if (elementTop < window.innerHeight - 100) {
                     element.classList.add('visible');
                 }
             });
         };
-        
-        // Check on load and scroll
         window.addEventListener('load', fadeInOnScroll);
         window.addEventListener('scroll', fadeInOnScroll);
-        
-        // Form submission
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
+        fadeInOnScroll();
+
+        // Contact form
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
             e.preventDefault();
             alert('Thank you for your message! I will get back to you soon.');
             this.reset();
         });
-        
-        // Resume download simulation
-        // document.getElementById('downloadResume').addEventListener('click', function(e) {
-        //     e.preventDefault();
-            
-        
-        //     alert('Downloading resume... In a real implementation, this would download a PDF file.\n\nTo implement:\n1. Upload your resume PDF to your website\n2. Replace the "#" in the href with the actual file path\n3. Add download attribute: <a href="resume.pdf" download>');
-            
-    
-        // });
-        
+
         // Smooth scrolling for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
+            anchor.addEventListener('click', function (e) {
                 const targetId = this.getAttribute('href');
                 if (targetId === '#') return;
-                
                 const targetElement = document.querySelector(targetId);
                 if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
+                    e.preventDefault();
+                    window.scrollTo({ top: targetElement.offsetTop - 80, behavior: 'smooth' });
                 }
             });
         });
-        
-        // Image customization instructions
-        console.log('To customize your profile image:');
-        console.log('1. Replace the Unsplash URL in the hero section with your own image URL');
-        console.log('2. For best results, use a rectangular/square professional photo (380x450px recommended)');
-        console.log('3. Make sure your image is high-quality and well-lit');
     </script>
 </body>
 </html>
