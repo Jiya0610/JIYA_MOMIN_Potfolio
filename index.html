@@ -596,14 +596,67 @@
             background-image: linear-gradient(100deg, #0f172a 30%, #0f766e 50%, #4f46e5 70%, #0f172a 90%);
         }
         [data-theme="light"] .tl-item:hover .tl-body { background: rgba(15, 23, 42, 0.04); }
+
+        /* ===== Dashboard template ===== */
+        body::before, body::after { display: none; }
+        section { padding: 48px 0; }
+        section + section { border-top: none; }
+        .hero { min-height: 0; padding-top: calc(var(--nav-h) + 24px); }
+        .logo small { display: block; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+        .logo { line-height: 1.3; }
+        .hero-container { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 32px; gap: 32px; grid-template-columns: 1fr 240px; }
+        .hero-content h1 { font-size: 2.4rem; }
+        .hero-content h2 { font-size: 1.25rem; margin-bottom: 14px; }
+        .hero-content p { font-size: 0.95rem; margin-bottom: 22px; }
+        .hero-buttons { margin-bottom: 20px; }
+        .hero-tag { margin-bottom: 14px; }
+        .profile-frame { width: 220px; height: 270px; }
+        .stats { margin-top: 20px; gap: 16px; background: none; border: none; }
+        .stat { text-align: left; background: var(--surface); border: 1px solid var(--border) !important; border-top: 3px solid var(--accent) !important; border-radius: 12px; }
+        .stat strong { font-size: 2.1rem; }
+        .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+        .charts .card { min-width: 0; padding: 22px; }
+        .charts small { font-weight: 400; color: var(--muted); }
+        .bar { display: grid; grid-template-columns: 140px 1fr 24px; gap: 10px; align-items: center; width: 100%; margin-bottom: 8px; padding: 2px 0; font-family: inherit; font-size: 0.8rem; line-height: 1.5; color: var(--muted); background: none; border: none; text-align: left; }
+        button.bar { cursor: pointer; }
+        button.bar:hover { color: var(--accent); }
+        .bar i { display: block; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--accent), #6366f1); transition: width 0.8s ease; }
+        .bar b { color: var(--text-strong); font-weight: 600; }
+        .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+        .filter { font: 500 0.85rem 'Inter', system-ui, sans-serif; padding: 8px 16px; border-radius: 999px; cursor: pointer; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); transition: var(--transition); }
+        .filter:hover { border-color: var(--accent); }
+        .filter[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+        .project-card[hidden] { display: none; }
+        .section-head { margin-bottom: 28px; }
+        .section-title { font-size: 1.6rem; }
+
+        @media (min-width: 1100px) {
+            :root { --nav-h: 0px; --side: 230px; }
+            nav { top: 0; left: 0; bottom: 0; width: var(--side); height: auto; background: var(--surface); border-right: 1px solid var(--border); align-items: stretch; }
+            .nav-container { flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 28px; padding: 28px 16px; }
+            .nav-links { flex-direction: column; align-items: stretch; margin: 0; }
+            .nav-links a { padding: 10px 14px; }
+            .theme-toggle { margin: auto 0 0; width: 100%; }
+            main, footer { margin-left: var(--side); }
+            .hero { padding-top: 28px; }
+        }
+        @media (max-width: 1099px) and (min-width: 861px) { .nav-links a { padding: 8px 6px; font-size: 0.82rem; } .logo small { display: none; } }
+        @media (max-width: 860px) {
+            .hero-container, .charts { grid-template-columns: minmax(0, 1fr); }
+            .hero-container { padding: 22px 18px; }
+            .profile-frame { width: 200px; height: 245px; margin-top: 8px; }
+            .stats { gap: 10px; }
+            .bar { grid-template-columns: 112px 1fr 20px; }
+        }
     </style>
 </head>
 <body>
     <!-- Navigation -->
     <nav id="navbar">
         <div class="container nav-container">
-            <a href="#hero" class="logo">Jiya Momin<span>.</span></a>
+            <a href="#hero" class="logo">Jiya Momin<span>.</span><small>Data Dashboard</small></a>
             <ul class="nav-links" id="navLinks">
+                <li><a href="#hero">Overview</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
@@ -652,6 +705,10 @@
                 <div class="stat"><strong>3</strong><span>Internships & Simulations</span></div>
                 <div class="stat"><strong>7</strong><span>Projects</span></div>
                 <div class="stat"><strong>6</strong><span>Certifications</span></div>
+            </div>
+            <div class="charts">
+                <div class="card"><h3>Skills listed by category</h3><div id="skillChart"></div></div>
+                <div class="card"><h3>Projects by area <small>(select to filter)</small></h3><div id="projectChart"></div></div>
             </div>
         </div>
     </section>
@@ -768,8 +825,9 @@
                 <p class="section-sub">Selected projects in full-stack development, computer vision, analytics and machine learning.</p>
             </div>
 
-            <div class="projects-container">
-                <article class="project-card reveal">
+            <div class="filters" role="group" aria-label="Filter projects"><button type="button" class="filter" data-f="all" aria-pressed="true">All</button><button type="button" class="filter" data-f="ml" aria-pressed="false">Machine Learning</button><button type="button" class="filter" data-f="cv" aria-pressed="false">Computer Vision</button><button type="button" class="filter" data-f="data" aria-pressed="false">Data Analytics</button><button type="button" class="filter" data-f="web" aria-pressed="false">Web &amp; Apps</button></div>
+<div class="projects-container">
+<article data-tags="web" class="project-card reveal">
                     <div class="project-top">
                         <div class="project-icon"><i class="fas fa-industry"></i></div>
                         <span class="project-cat">Sponsored Project</span>
@@ -783,8 +841,7 @@
                     </ul>
                     <div class="chips"><span class="chip">React.js</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Supabase</span></div>
                 </article>
-
-                <article class="project-card reveal">
+<article data-tags="cv ml" class="project-card reveal">
                     <div class="project-top">
                         <div class="project-icon"><i class="fas fa-file-invoice-dollar"></i></div>
                         <span class="project-cat">Computer Vision</span>
@@ -799,8 +856,7 @@
                     <div class="chips"><span class="chip">Python</span><span class="chip">YOLOv10</span><span class="chip">LayoutLM</span><span class="chip">Tesseract OCR</span><span class="chip">OpenCV</span><span class="chip">Streamlit</span></div>
                     <a class="project-link" href="https://github.com/Jiya0610/Intelligent_Financial_receipts_and_Invoice_Auditor" target="_blank" rel="noopener">View on GitHub <i class="fas fa-arrow-right"></i></a>
                 </article>
-
-                <article class="project-card reveal">
+<article data-tags="data" class="project-card reveal">
                     <div class="project-top">
                         <div class="project-icon"><i class="fas fa-cart-shopping"></i></div>
                         <span class="project-cat">Data Analytics</span>
@@ -815,11 +871,7 @@
                     <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">PostgreSQL</span><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">Jupyter</span></div>
                     <a class="project-link" href="https://github.com/Jiya0610/Customer-Behavior-DashBoard-using-postgreSQL-PowerBi" target="_blank" rel="noopener">View on GitHub <i class="fas fa-arrow-right"></i></a>
                 </article>
-            </div>
-
-            <h3 class="subsection-title reveal">Additional Projects</h3>
-            <div class="projects-container featured">
-                <article class="project-card reveal">
+<article data-tags="cv" class="project-card reveal">
                     <div class="project-top">
                         <div class="project-icon"><i class="fas fa-image"></i></div>
                         <span class="project-cat">Computer Vision</span>
@@ -834,8 +886,7 @@
                     <div class="chips"><span class="chip">Python</span><span class="chip">OpenCV</span><span class="chip">AI</span><span class="chip">Streamlit</span></div>
                     <a class="project-link" href="https://github.com/Jiya0610/AI_Background_Removal_Tool----capcut" target="_blank" rel="noopener">View on GitHub <i class="fas fa-arrow-right"></i></a>
                 </article>
-
-                <article class="project-card reveal">
+<article data-tags="web" class="project-card reveal">
                     <div class="project-top">
                         <div class="project-icon"><i class="fas fa-seedling"></i></div>
                         <span class="project-cat">Desktop App</span>
@@ -849,8 +900,7 @@
                     <div class="chips"><span class="chip">Python</span><span class="chip">Tkinter</span><span class="chip">Matplotlib</span></div>
                     <a class="project-link" href="https://github.com/Jiya0610/Soil-parameter-detection-using-python-Tkinter-matplotlib-" target="_blank" rel="noopener">View on GitHub <i class="fas fa-arrow-right"></i></a>
                 </article>
-
-                <article class="project-card reveal">
+<article data-tags="ml web" class="project-card reveal">
                     <div class="project-top">
                         <div class="project-icon"><i class="fas fa-chart-line"></i></div>
                         <span class="project-cat">Machine Learning</span>
@@ -864,8 +914,7 @@
                     <div class="chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">XGBoost</span><span class="chip">Matplotlib</span></div>
                     <a class="project-link" href="https://github.com/Jiya0610/sale-prediction-using-flask-xgboost-project" target="_blank" rel="noopener">View on GitHub <i class="fas fa-arrow-right"></i></a>
                 </article>
-
-                <article class="project-card reveal">
+<article data-tags="ml web" class="project-card reveal">
                     <div class="project-top">
                         <div class="project-icon"><i class="fas fa-shield-halved"></i></div>
                         <span class="project-cat">Machine Learning</span>
@@ -880,7 +929,7 @@
                     <div class="chips"><span class="chip">Python</span><span class="chip">XGBoost</span><span class="chip">Scikit-learn</span><span class="chip">Streamlit</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Joblib</span></div>
                     <a class="project-link" href="https://github.com/Jiya0610/online-payment-fraud-detection" target="_blank" rel="noopener">View on GitHub <i class="fas fa-arrow-right"></i></a>
                 </article>
-            </div>
+</div>
         </div>
     </section>
 
@@ -1127,7 +1176,7 @@
                         links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
                     }
                 });
-            }, { rootMargin: '-45% 0px -50% 0px' });
+            }, { rootMargin: '-30% 0px -65% 0px' });
             sections.forEach(s => spy.observe(s));
         }
 
@@ -1166,6 +1215,42 @@
                 card.style.setProperty('--y', (e.clientY - r.top) + 'px');
             });
         });
+
+        // Dashboard charts and project filters
+        const projects = [...document.querySelectorAll('.project-card')];
+        const filters = [...document.querySelectorAll('.filter')];
+        function applyFilter(f) {
+            projects.forEach(p => {
+                p.hidden = f !== 'all' && !p.dataset.tags.split(' ').includes(f);
+                p.classList.add('visible');
+            });
+            filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+        }
+        filters.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.f)));
+        function drawChart(id, rows) {
+            const max = Math.max(...rows.map(x => x.n));
+            rows.forEach(x => {
+                const el = document.createElement(x.go ? 'button' : 'div');
+                el.className = 'bar';
+                const label = document.createElement('span'); label.textContent = x.name;
+                const track = document.createElement('span');
+                const fill = document.createElement('i'); fill.style.width = (x.n / max * 100) + '%';
+                track.appendChild(fill);
+                const val = document.createElement('b'); val.textContent = x.n;
+                el.append(label, track, val);
+                if (x.go) { el.type = 'button'; el.addEventListener('click', x.go); }
+                document.getElementById(id).appendChild(el);
+            });
+        }
+        drawChart('skillChart', [...document.querySelectorAll('.skill-row')].map(row => ({
+            name: row.querySelector('.skill-label').textContent.trim(),
+            n: row.querySelectorAll('.chip').length
+        })));
+        drawChart('projectChart', filters.slice(1).map(b => ({
+            name: b.textContent,
+            n: projects.filter(p => p.dataset.tags.split(' ').includes(b.dataset.f)).length,
+            go: () => { applyFilter(b.dataset.f); document.getElementById('projects').scrollIntoView(); }
+        })));
     </script>
 </body>
 </html>
