@@ -13,7 +13,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>document.documentElement.classList.add('js');</script>
+    <script>
+        document.documentElement.classList.add('js');
+        (function () {
+            var t;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
     <style>
         :root {
             --bg: #0b1220;
@@ -520,16 +528,18 @@
             translate: 0 -4px; background: var(--accent-soft); box-shadow: 0 8px 20px -8px rgba(94,234,212,0.6);
         }
 
-        /* Layered profile photo */
-        .profile-frame { isolation: isolate; transition: translate var(--transition); }
-        .profile-frame::before, .profile-frame::after {
-            content: ''; position: absolute; inset: 0; border-radius: 14px; z-index: -1;
-            transition: transform 0.4s ease;
+        /* Profile photo: one even frame on all sides */
+        .profile-frame { isolation: isolate; transition: translate var(--transition), box-shadow var(--transition); }
+        .profile-frame::before {
+            content: ''; position: absolute; inset: -14px; border-radius: 24px; padding: 2px; pointer-events: none;
+            background: linear-gradient(145deg, var(--accent), transparent 45%, transparent 55%, #6366f1);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            transition: inset 0.3s ease;
         }
-        .profile-frame::before { border: 1px solid var(--accent); transform: translate(14px, 14px); }
-        .profile-frame::after { background: rgba(99,102,241,0.25); transform: translate(-12px, -12px); }
-        .profile-frame:hover::before { transform: translate(22px, 22px) rotate(2deg); }
-        .profile-frame:hover::after { transform: translate(-20px, -20px) rotate(-2deg); }
+        .profile-frame:hover { translate: 0 -6px; box-shadow: 0 24px 48px -20px rgba(94,234,212,0.45); }
+        .profile-frame:hover::before { inset: -18px; }
+        .profile-frame img { object-position: center top; }
 
         /* Cards: lift and cursor glow (translate works alongside the reveal transform) */
         .js .reveal { transition: opacity 0.6s ease, transform 0.6s ease, translate 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
@@ -560,6 +570,32 @@
             body::before, body::after, .hero-content h1 { animation: none; }
             .btn:hover, .project-card:hover, .cert-card:hover, .chip:hover { translate: none; }
         }
+
+        /* ===== Theme toggle and light theme ===== */
+        .theme-toggle {
+            width: 40px; height: 40px; flex-shrink: 0; margin-left: auto; margin-right: 8px;
+            display: grid; place-items: center; font-size: 1.15rem; line-height: 1; cursor: pointer;
+            color: var(--text-strong); background: transparent;
+            border: 1px solid var(--border-strong); border-radius: 8px; transition: var(--transition);
+        }
+        .theme-toggle:hover { border-color: var(--accent); background: var(--accent-soft); translate: 0 -2px; }
+        @media (min-width: 861px) { .nav-links { margin-left: auto; } .theme-toggle { order: 3; margin: 0 0 0 12px; } }
+        :root[data-theme="light"] {
+            --bg: #f7f9fc; --surface: #ffffff; --surface-2: #eef2f8;
+            --border: rgba(15, 23, 42, 0.1); --border-strong: rgba(15, 23, 42, 0.2);
+            --text: #1e293b; --text-strong: #0f172a; --muted: #475569;
+            --accent: #0f766e; --accent-soft: rgba(15, 118, 110, 0.1);
+            --shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.25);
+        }
+        [data-theme="light"] nav { background: rgba(247, 249, 252, 0.88); }
+        [data-theme="light"] .chip { background: rgba(15, 23, 42, 0.03); }
+        [data-theme="light"] .chip:hover { background: var(--accent-soft); }
+        [data-theme="light"] .btn-primary { color: #fff; }
+        [data-theme="light"] .btn-primary:hover { background: #115e59; border-color: #115e59; color: #fff; }
+        [data-theme="light"] .hero-content h1 {
+            background-image: linear-gradient(100deg, #0f172a 30%, #0f766e 50%, #4f46e5 70%, #0f172a 90%);
+        }
+        [data-theme="light"] .tl-item:hover .tl-body { background: rgba(15, 23, 42, 0.04); }
     </style>
 </head>
 <body>
@@ -575,6 +611,7 @@
                 <li><a href="#certificates">Certificates</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <button class="theme-toggle" id="themeToggle" type="button"></button>
             <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
                 <i class="fas fa-bars"></i>
             </button>
@@ -1104,6 +1141,21 @@
             const body = message + '\n\n— ' + name + ' (' + email + ')';
             window.location.href = 'mailto:jiyamomin0610@gmail.com?subject=' +
                 encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        });
+
+        // Light / dark switch
+        const themeBtn = document.getElementById('themeToggle');
+        function showTheme(t) {
+            document.documentElement.setAttribute('data-theme', t);
+            themeBtn.textContent = t === 'dark' ? '\u2600\uFE0F' : '\uD83C\uDF19';
+            themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+            document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#0b1220' : '#f7f9fc';
+        }
+        showTheme(document.documentElement.getAttribute('data-theme'));
+        themeBtn.addEventListener('click', () => {
+            const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            showTheme(t);
+            try { localStorage.setItem('theme', t); } catch (e) {}
         });
 
         // Cursor glow on cards
